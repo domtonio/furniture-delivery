@@ -37,7 +37,7 @@ async function fuzzy(addr) {
   const parts = addr.split(',').map(x => x.trim()); const street = parts[0].replace(/^\d+[a-z]?\s+/i, ''); const city = (parts[1] || '').toLowerCase();
   if (!street) return null;
   try {
-    const r = await fetch('https://photon.komoot.io/api/?limit=8&q=' + encodeURIComponent(addr)); if (!r.ok) return null;
+    const r = await fetch('https://photon.komoot.io/api/?limit=8&q=' + encodeURIComponent([street, ...parts.slice(1)].join(', '))); if (!r.ok) return null;
     const j = await r.json(); let best = null, bs = 0; const want = norm(street);
     for (const f of j.features || []) { const p = f.properties || {}; const nm = norm(p.street || p.name);
       if (!nm || (city && p.city && p.city.toLowerCase() !== city && !String(p.county || '').toLowerCase().includes(city))) continue;
