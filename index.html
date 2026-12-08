@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furniture Delivery</title>
+<meta name="theme-color" content="#b8231b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Deliveries">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, steady, made for a driver's thumb in a truck cab.
+   IDEA: a dispatch route card clipped to the dash — numbered stops down a route line.
+   PICTURE: the route itself: big hanging stop numbers on a red line, each stop a card with action buttons.
+   COLOUR and TYPE: firehouse red on white, charcoal ink, chrome grey support; Archivo Narrow for numbers and names, Archivo for text.
+   LAYOUT: one column, scan button up top, route below, reminders and coordinator at the end. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141313);--card:light-dark(#f4f3f1,#1f1d1c);--line:light-dark(#dedad5,#34302e);--ink:light-dark(#1d1b1a,#f2efec);--mute:light-dark(#625c57,#a8a19b);--red:light-dark(#b8231b,#ef5a4c);--redbg:light-dark(#fbe9e7,#3a1c19);--ok:light-dark(#1f6f4a,#5fcf98)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Archivo Narrow",Archivo,sans-serif;margin:0;line-height:1.08}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+button,.btn{font:600 16px Archivo,sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pri{background:var(--red);border-color:var(--red);color:#fff}
+input,textarea{font:16px Archivo,sans-serif;width:100%;border:1.5px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
+.top h1{font-size:clamp(34px,9vw,46px)}
+.date{color:var(--red);font:700 18px "Archivo Narrow",sans-serif;margin-top:4px}
+.scan{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:10px}
+.scan label{min-height:56px;font-size:17px}
+.status{font-size:15px;color:var(--mute);min-height:22px;margin:4px 0 12px}
+.status.err{color:var(--red)}
+.busy::before{content:"";width:14px;height:14px;border:2px solid var(--red);border-right-color:transparent;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:-2px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.raw{margin:-4px 0 14px;font-size:14px}.raw summary{cursor:pointer;color:var(--mute);min-height:32px}.raw pre{white-space:pre-wrap;font-size:13px;background:var(--card);padding:10px;border-radius:8px;max-height:260px;overflow:auto}
+.sample{font-size:13px;color:var(--mute);margin:-6px 0 14px}
+</style>
+<header class="top">
+  <div><h1>Furniture Delivery</h1><div class="date" id="date"></div></div>
+  <button id="setBtn" aria-label="Settings">Settings</button>
+</header>
+<div class="scan">
+  <label class="btn pri" for="cam">Take a photo of the agenda</label>
+  <input id="cam" class="hide" type="file" accept="image/*" capture="environment">
+</div>
+<div class="status" id="status" role="status"></div>
+<details id="rawBox" class="raw hide"><summary>What the camera read</summary><pre id="raw"></pre></details>
+<p class="sample" id="sampleNote">Showing the December 7 agenda you shared. Scan a new one to replace it.</p>
+
+<style>
+.route{list-style:none;margin:0;padding:0;position:relative}
+.stop{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;position:relative;padding-bottom:18px}
+.stop::before{content:"";position:absolute;left:23px;top:48px;bottom:0;width:3px;background:var(--red);opacity:.35}
+.stop:last-child::before{display:none}
+.num{width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:24px}
+.stop.done .num{background:var(--ok)}
+.card{background:var(--card);border-radius:14px;padding:14px}
+.kind{font:700 13px "Archivo Narrow",sans-serif;color:var(--red);letter-spacing:.02em}
+.card h2{font-size:24px;margin:2px 0 4px}
+.addr{color:var(--ink);font-size:16px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;display:block}
+.phone{font-size:15px;color:var(--mute);white-space:nowrap}
+.prow{display:flex;align-items:center;gap:8px;margin-top:4px}
+.prow .phone{font-size:17px;color:var(--ink);font-weight:600}
+.cp{min-height:40px;min-width:40px;padding:0;font-size:15px;border-radius:8px;color:var(--mute)}.cp.good{color:var(--ok);border-color:var(--ok)}
+.items{margin:10px 0 0;padding-left:20px}
+.note{margin:10px 0 0;padding:8px 10px;background:var(--redbg);border-radius:8px;font-size:15px}
+.acts{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.msg{margin-top:10px}
+.msg textarea{min-height:96px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.row button{min-height:40px;font-size:14px}
+.sent{font-size:13px;color:var(--ok);font-weight:600}
+.edit{display:grid;gap:8px;margin-top:10px}
+.edit label{font-size:13px;color:var(--mute)}
+</style>
+<ol class="route" id="route"></ol>
+<a class="btn" id="routeLink" style="width:100%;margin:4px 0 26px" href="#">Open the whole route in Google Maps</a>
+
+<style>
+.box{border-top:3px solid var(--ink);padding-top:14px;margin-top:8px}
+.box h3{font-size:22px;margin-bottom:8px}
+.rem{margin:0;padding-left:20px}
+.rem li{margin-bottom:6px}
+.coord{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:14px;margin-top:16px}
+.coord b{font-size:18px;display:block}
+</style>
+<section class="box" id="remBox">
+  <h3>Reminders</h3>
+  <ul class="rem" id="rem"></ul>
+  <div class="coord" id="coord"></div>
+</section>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:end center;z-index:5}
+.sheet>div{background:var(--bg);width:min(640px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px 16px 28px;display:grid;gap:10px}
+.sheet label{font-size:14px;color:var(--mute)}
+.sheet h3{font-size:24px}
+.hint{font-size:13px;color:var(--mute)}
+</style>
+<div class="sheet hide" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle"><div>
+  <h3 id="sTitle">Settings</h3>
+  <label for="sMe">Your name (used in messages)</label><input id="sMe" autocomplete="name">
+  <label for="sMin">Ministry name</label><input id="sMin">
+  <label for="sWh">Warehouse address (the firehouse)</label><input id="sWh" placeholder="Street, city">
+  <label for="sArea">Added to map searches</label><input id="sArea">
+  <label for="sPick">Pickup message</label><textarea id="sPick" rows="4"></textarea>
+  <label for="sDel">Delivery message</label><textarea id="sDel" rows="4"></textarea>
+  <label for="sMinEs">Ministry name in Spanish</label><input id="sMinEs">
+  <label for="sPickEs">Pickup message in Spanish</label><textarea id="sPickEs" rows="4"></textarea>
+  <label for="sDelEs">Delivery message in Spanish</label><textarea id="sDelEs" rows="4"></textarea>
+  <p class="hint">Fill-ins: {first} contact's first name, {me} your name, {ministry}, {items}, {address}.</p>
+  <div class="row"><button class="pri" id="sSave">Save</button><button id="sClose">Cancel</button><button id="sReset">Restore default messages</button></div>
+</div></div>
+
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const OLD_PICK="Hi {first}, this is {me} with {ministry}. We're on our way to pick up the {items} and should be there in about {eta} minutes. See you soon!";
+const OLD_DEL="Hi {first}, this is {me} with {ministry}. We're on our way with your {items} and should arrive in about {eta} minutes. See you soon!";
+const DEF_PICK="Hi {first}, this is {me} with {ministry}. We're on our way to pick up the {items}. See you soon!";
+const DEF_DEL="Hi {first}, this is {me} with {ministry}. We're on our way with your {items}. See you soon!";
+const DEF_PICK_ES="Hola {first}, soy {me} de {ministry}. Vamos en camino para recoger: {items}. ¡Nos vemos pronto!";
+const DEF_DEL_ES="Hola {first}, soy {me} de {ministry}. Vamos en camino con su entrega: {items}. ¡Nos vemos pronto!";
+let S=Object.assign({me:'Dominic',ministry:'the church furniture ministry',ministryEs:'el ministerio de muebles de la iglesia',pickEs:DEF_PICK_ES,delEs:DEF_DEL_ES,wh:'',area:'Indiana',pick:DEF_PICK,del:DEF_DEL,eta:20},store.get('tr.settings',{}));
+if(!S.wh)S.wh='2465 W 116th St';if(S.pick===OLD_PICK)S.pick=DEF_PICK;if(S.del===OLD_DEL)S.del=DEF_DEL;
+
+const SAMPLE={sample:true,date:'December 7, 2026',
+ coordinator:{name:'Deb Miller',phone:'317-752-1872'},
+ reminders:['If possible, leave the motor running while using the lift gate to save the battery.','If the donor offers something not on the list, contact Deb to see if it can be used.','At the end of the run, park the truck as shown in the photo in the cab, leaving room to move pallets between the two trucks.'],
+ stops:[
+ {type:'pickup',name:'Sandy Hoy',address:'1413 Stoney Creek Circle, Carmel',phone:'317-798-8863',items:['2 twin mattresses','box springs','headboards','frames'],note:'She was asked to take the bedding to the MHC. Confirm the mattresses are in good condition and free from stains.'},
+ {type:'warehouse',name:'Storage (firehouse)',address:'',phone:'',items:[],note:'Unload the pickup. Then load the items staged for the Sumlin family.'},
+ {type:'delivery',name:'Linda Sumlin',address:'14729 Chatsworth Drive, Noblesville',phone:'317-640-1039',items:['Washer','4-prong dryer'],note:'First floor apartment.'}]};
+let T=store.get('tr.trip',null)||SAMPLE;
+let msgs={};let editing=-1;
+
+const digits=p=>String(p||'').replace(/[^\d+]/g,'');
+const first=n=>String(n||'').trim().split(/\s+/)[0]||'there';
+const list=a=>{a=(a||[]).map((x,i)=>i?x:x.charAt(0).toLowerCase()+x.slice(1));return a.length<2?(a[0]||'items'):a.slice(0,-1).join(', ')+' and '+a[a.length-1]};
+const q=a=>a?a+(S.area&&!a.toLowerCase().includes(S.area.toLowerCase())?', '+S.area:''):'';
+const addrOf=s=>s.type==='warehouse'&&!s.address?S.wh:s.address;
+const mapUrl=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q(a));
+const P=(en,sg,pl,enPl)=>[[new RegExp('\\b'+(enPl||en+'s')+'\\b','g'),pl],[new RegExp('\\b'+en+'\\b','g'),sg]];
+const ES=[[/\b(\d)-prong dryers?\b/g,'secadora de $1 clavijas'],...P('twin mattress','colchón individual','colchones individuales','twin mattresses'),...P('full mattress','colchón matrimonial','colchones matrimoniales','full mattresses'),...P('queen mattress','colchón queen','colchones queen','queen mattresses'),...P('king mattress','colchón king','colchones king','king mattresses'),...P('mattress','colchón','colchones','mattresses'),...P('box spring','base de colchón','bases de colchón'),...P('headboard','cabecera','cabeceras'),...P('footboard','piecera','pieceras'),...P('bed frame','base de cama','bases de cama'),...P('frame','base de cama','bases de cama'),...P('bunk bed','litera','literas'),...P('crib','cuna','cunas'),...P('washing machine','lavadora','lavadoras'),...P('washer','lavadora','lavadoras'),...P('dryer','secadora','secadoras'),...P('refrigerator','refrigerador','refrigeradores'),...P('fridge','refrigerador','refrigeradores'),...P('stove','estufa','estufas'),...P('microwave','microondas','microondas'),...P('loveseat','sofá de dos plazas','sofás de dos plazas'),...P('couch','sofá','sofás','couches'),...P('sofa','sofá','sofás'),...P('recliner','sillón reclinable','sillones reclinables'),...P('kitchen table','mesa de cocina','mesas de cocina'),...P('dining table','mesa de comedor','mesas de comedor'),...P('coffee table','mesa de centro','mesas de centro'),...P('end table','mesa auxiliar','mesas auxiliares'),...P('table','mesa','mesas'),...P('chair','silla','sillas'),...P('dresser','cómoda','cómodas'),...P('nightstand','mesita de noche','mesitas de noche'),...P('desk','escritorio','escritorios'),...P('bookshelf','librero','libreros','bookshelves'),...P('bookcase','librero','libreros'),...P('lamp','lámpara','lámparas'),...P('tv stand','mueble para TV','muebles para TV'),...P('rug','tapete','tapetes'),...P('bed','cama','camas'),[/\band\b/g,'y']];
+const esItem=x=>{let l=String(x).toLowerCase();const o=l;for(const[a,b]of ES)l=l.replace(a,b);return l===o?x:l};
+const esList=a=>{a=(a||[]).map(esItem);return a.length<2?(a[0]||'los artículos'):a.slice(0,-1).join(', ')+' y '+a[a.length-1]};
+const fill=(t,s,es)=>t.replace(/\{(\w+)\}/g,(m,k)=>({first:first(s.name),me:S.me||'un voluntario',ministry:es?S.ministryEs:S.ministry,items:es?esList(s.items):list(s.items),eta:S.eta,address:s.address}[k]??m));
+const tmpl=s=>s.lang==='es'?fill(s.type==='delivery'?S.delEs:S.pickEs,s,true).replace(/\bde el\b/g,'del').replace(/\ba el\b/g,'al'):fill(s.type==='delivery'?S.del:S.pick,s,false);
+const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const sms=(p,b)=>{let n=digits(p);if(/^\d{10}$/.test(n))n='+1'+n;return 'sms:'+n+(b?(iOS?'&':'?')+'body='+encodeURIComponent(b):'')};
+const ICO='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',OK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+const KIND={pickup:'Pick up',delivery:'Deliver',warehouse:'Warehouse',other:'Stop'};
+const save=()=>store.set('tr.trip',T);
+
+function render(){
+ $('date').textContent=T.date||'';
+ $('sampleNote').classList.toggle('hide',!T.sample);
+ $('rawBox').classList.toggle('hide',!T.raw);$('raw').textContent=T.raw||'';
+ $('route').innerHTML=T.stops.map((s,i)=>{
+  const a=addrOf(s),ph=s.phone,m=msgs[i]??tmpl(s);
+  const contact=ph&&s.type!=='warehouse';
+  return `<li class="stop${s.done?' done':''}"><div class="num">${s.done?'✓':i+1}</div><div class="card">
+   <div class="kind">${esc(KIND[s.type]||'Stop')}</div><h2>${esc(s.name)}</h2>
+   ${a?`<a class="addr" href="${mapUrl(a)}" target="_blank" rel="noopener">${esc(a)}</a>`:s.type==='warehouse'?'<span class="phone">Add the firehouse address in Settings to map it</span>':''}
+   ${ph?`<div class="prow"><span class="phone">${esc(ph)}</span><button class="cp" title="Copy number" data-cpn="${esc(ph)}" aria-label="Copy phone number ${esc(ph)}">${ICO}</button></div>`:''}
+   ${s.items&&s.items.length?`<ul class="items">${s.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+   ${s.note?`<p class="note">${esc(s.note)}</p>`:''}
+   ${contact?`<div class="acts"><a class="btn pri" data-sent="${i}" href="${esc(sms(ph,m))}" target="_blank" rel="noopener">Text on our way</a><a class="btn" href="tel:${esc(digits(ph))}" target="_blank" rel="noopener">Call</a>${a?`<a class="btn" href="${mapUrl(a)}" target="_blank" rel="noopener">Map</a>`:'<span></span>'}</div>
+   <div class="msg"><textarea data-msg="${i}" aria-label="Message to ${esc(s.name)}">${esc(m)}</textarea>
+   <div class="row"><button data-copy="${i}">Copy message</button><button data-es="${i}">${s.lang==='es'?'Back to English':'Translate to Spanish'}</button>${msgs[i]!=null?`<button data-undo="${i}">Undo my edits</button>`:''}${s.sentAt?`<span class="sent">Opened Messages ${esc(s.sentAt)} · message also copied</span>`:''}</div></div>`
+   :a?`<div class="acts"><a class="btn" href="${mapUrl(a)}" target="_blank" rel="noopener" style="grid-column:1/-1">Directions</a></div>`:''}
+   <div class="row"><button data-done="${i}">${s.done?'Mark not done':'Mark done'}</button><button data-edit="${i}">${editing===i?'Close edit':'Edit'}</button></div>
+   ${editing===i?`<div class="edit">${['name','address','phone'].map(f=>`<label>${f[0].toUpperCase()+f.slice(1)}<input data-f="${f}" data-i="${i}" value="${esc(s[f])}"></label>`).join('')}<label>Items, one per line<textarea data-f="items" data-i="${i}" rows="3">${esc((s.items||[]).join('\n'))}</textarea></label><label>Note<textarea data-f="note" data-i="${i}" rows="2">${esc(s.note)}</textarea></label></div>`:''}
+  </div></li>`}).join('');
+ const pts=T.stops.map(addrOf).filter(Boolean).map(q);
+ const rl=$('routeLink');
+ if(pts.length){rl.classList.remove('hide');rl.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(pts[pts.length-1])+(pts.length>1?'&waypoints='+encodeURIComponent(pts.slice(0,-1).join('|')):'')}else rl.classList.add('hide');
+ $('rem').innerHTML=(T.reminders||[]).map(r=>`<li>${esc(r)}</li>`).join('');
+ const c=T.coordinator;
+ $('coord').innerHTML=c&&c.phone?`<div><span class="phone">Run coordinator</span><b>${esc(c.name)}</b><span class="prow"><span class="phone">${esc(c.phone)}</span><button class="cp" title="Copy number" data-cpn="${esc(c.phone)}" aria-label="Copy phone number ${esc(c.phone)}">${ICO}</button></span></div><div class="row" style="margin:0"><a class="btn pri" href="tel:${esc(digits(c.phone))}" target="_blank" rel="noopener">Call</a><a class="btn" href="${esc(sms(c.phone,''))}" target="_blank" rel="noopener">Text</a></div>`:'';
+ $('coord').classList.toggle('hide',!(c&&c.phone));
+ $('remBox').classList.toggle('hide',!(T.reminders||[]).length&&!(c&&c.phone));
+}
+
+const now=()=>new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-copy],[data-es],[data-undo],[data-done],[data-edit],[data-sent],[data-cpn]');if(!t)return;
+ const d=t.dataset;
+ if(d.cpn){const done=ok=>{t.innerHTML=ok?OK:'!';t.classList.toggle('good',ok);t.title=ok?'Copied':'Could not copy';setTimeout(()=>{t.innerHTML=ICO;t.classList.remove('good');t.title='Copy number'},1800)};try{navigator.clipboard.writeText(d.cpn).then(()=>done(true),()=>done(false))}catch(x){done(false)}}
+ else if(d.copy){const v=msgs[d.copy]??tmpl(T.stops[d.copy]);navigator.clipboard.writeText(v).then(()=>{t.textContent='Copied'},()=>{const ta=document.querySelector(`[data-msg="${d.copy}"]`);ta.select();t.textContent='Selected, copy it'})}
+ else if(d.es){const st_=T.stops[d.es];st_.lang=st_.lang==='es'?'en':'es';delete msgs[d.es];save();render()}
+ else if(d.undo){delete msgs[d.undo];render()}
+ else if(d.done){const s=T.stops[d.done];s.done=!s.done;save();render()}
+ else if(d.edit){editing=editing==+d.edit?-1:+d.edit;render()}
+ else if(d.sent){const v=msgs[d.sent]??tmpl(T.stops[d.sent]);try{navigator.clipboard.writeText(v).catch(()=>{})}catch(x){}T.stops[d.sent].sentAt=now();save();setTimeout(render,800)}
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.msg!=null){msgs[t.dataset.msg]=t.value;const a=t.closest('.card').querySelector('[data-sent]');if(a)a.href=sms(T.stops[t.dataset.msg].phone,t.value)}
+ if(t.dataset.f){const s=T.stops[t.dataset.i];s[t.dataset.f]=t.dataset.f==='items'?t.value.split('\n').map(x=>x.trim()).filter(Boolean):t.value;T.sample=false;save()}
+});
+document.addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.f)render()});
+
+/* settings */
+const F={sMe:'me',sMin:'ministry',sWh:'wh',sArea:'area',sPick:'pick',sDel:'del',sMinEs:'ministryEs',sPickEs:'pickEs',sDelEs:'delEs'};
+$('setBtn').onclick=()=>{for(const k in F)$(k).value=S[F[k]]||'';$('sheet').classList.remove('hide');$('sMe').focus()};
+$('sClose').onclick=()=>$('sheet').classList.add('hide');
+$('sReset').onclick=()=>{$('sPick').value=DEF_PICK;$('sDel').value=DEF_DEL;$('sPickEs').value=DEF_PICK_ES;$('sDelEs').value=DEF_DEL_ES};
+$('sSave').onclick=()=>{for(const k in F)S[F[k]]=$(k).value.trim();store.set('tr.settings',S);msgs={};$('sheet').classList.add('hide');render()};
+$('sheet').onclick=e=>{if(e.target.id==='sheet')$('sheet').classList.add('hide')};
+
+/* reading the photo */
+const st=(m,cls='')=>{const el=$('status');el.textContent=m;el.className='status '+cls};
+function parseAgenda(text){
+ const PH=/\(?\d\s?\d\s?\d\)?[\s.\-]*\d\s?\d\s?\d[\s.\-]*\d\s?\d\s?\d\s?\d/;
+ const fmt=s=>{const d=s.replace(/\D/g,'');return d.length===10?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):s.trim()};
+ const words=l=>(l.match(/[A-Za-z][a-z]{2,}/g)||[]).length;
+ const tidy=l=>l.replace(/\\/g,'').replace(/[|]/g,' ').replace(/\s+/g,' ').replace(/^[\s:;.,~`'"_=\-]+/,'').replace(/^(?:(?:[a-z]{1,3}|[^\w\s]\S{0,2})[.\s]+)+(?=[A-Z])/,'').replace(/[\s:;,~`'"_=\-]+$/,'').replace(/([.!?])(\s+\S{1,3})+$/,'$1').replace(/\bAtthe\b/g,'At the').replace(/\s+\./g,'.').trim();
+ const BUL=/^[©®o°•·eO*«»◦●▪\-–]\s+(.+)/;
+ const MON=/(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+\d{4}/i;
+ const out={date:'',coordinator:null,reminders:[],stops:[]};
+ let cur=null,last=null,end=false,sign=false;
+ const add=(t,line)=>{if(t.k==='rem')out.reminders.push(line),last={k:'rem'};else{t.s.note=t.s.note?t.s.note+' '+line:line;last={k:'note',s:t.s}}};
+ const lastText=()=>last?(last.k==='rem'?out.reminders[out.reminders.length-1]:last.s.note)||'':'';
+ const append=line=>{if(last.k==='rem')out.reminders[out.reminders.length-1]+=' '+line;else last.s.note+=' '+line};
+ const mk=(type,rest)=>{let phone='',r=rest;const m=r.match(PH);if(m){phone=fmt(m[0]);r=r.slice(0,m.index)}r=r.replace(/[\s,.;:]+$/,'');const i=r.indexOf(',');const s={type,name:(i<0?r:r.slice(0,i)).trim(),address:i<0?'':r.slice(i+1).trim(),phone,items:[],note:''};out.stops.push(s);cur=s;last=null;return s};
+ for(let raw of String(text).split(/\n/)){
+  let l=raw.replace(/\s+/g,' ').trim();if(!l)continue;
+  if(!out.date){const d=l.match(MON);if(d){out.date=d[0].replace(/\s+/g,' ');if(/schedule/i.test(l)||words(l)<4)continue}}
+  if(/thank you|god bless/i.test(l)){sign=true;cur=null;last=null;continue}
+  if(sign){const m=l.match(PH);out.coordinator=out.coordinator||{name:'',phone:''};if(m)out.coordinator.phone=fmt(m[0]);else if(!out.coordinator.name&&words(l)>=1)out.coordinator.name=tidy(l);continue}
+  let m=l.match(/\bup\s+from\s+(.+)/i);if(m){mk('pickup',tidy(m[1]));continue}
+  m=l.match(/\bdeliver\w*\s+to\s+(.+)/i);if(m){mk('delivery',tidy(m[1]));continue}
+  const b=l.match(BUL);
+  if(b&&cur&&!end){const t=tidy(b[1].split('|')[0]).replace(/(\s+[A-Za-z]{1,2})+$/,'');if(words(t)||/\d/.test(t))cur.items.push(...t.split(/,\s*/).map(x=>x.trim()).filter(Boolean));last=null;continue}
+  const ph=l.match(PH);
+  if(ph&&words(l)===0){if(cur&&!cur.phone)cur.phone=fmt(ph[0]);continue}
+  const t=tidy(l);
+  if(words(t)<1)continue;
+  if(/storage|warehouse|firehouse|unload|staged/i.test(t)&&!end){if(cur&&cur.type==='warehouse'){cur.note+=' '+t;last={k:'note',s:cur}}else{cur={type:'warehouse',name:'Storage (firehouse)',address:'',phone:'',items:[],note:t};out.stops.push(cur);last={k:'note',s:cur}}continue}
+  if(/end of the run|park the truck/i.test(t)){end=true;cur=null;add({k:'rem'},t);continue}
+  const DANG=/\b(This|The|A|An|And|To|Of|In|For|With|At|On)(\s+[a-z]{1,2})?\.\s*$/;
+  if(last&&/^[a-z]/.test(t)&&(!/[.!?]$/.test(lastText())||DANG.test(lastText()))){const fx=x=>x.replace(/(\s+[a-z]{1,2})?\.\s*$/,'');if(last.k==='rem'){const k=out.reminders.length-1;out.reminders[k]=fx(out.reminders[k])}else last.s.note=fx(last.s.note);append(t);continue}
+  if(last&&!/[.!?]$/.test(lastText())){append(t);continue}
+  if(words(t)<2)continue;
+  if(cur&&!end)add({k:'note',s:cur},t);else add({k:'rem'},t);
+ }
+ if(out.coordinator&&out.coordinator.name)out.reminders=out.reminders.map(r=>r.replace(/\bcontact me\b/i,'contact '+out.coordinator.name));
+ const FIX=[[/^.{0,6}?possible, please leave/i,'If possible, please leave'],[/^.{0,8}?(?:the\s)?donor offers/i,'If the donor offers'],[/\bhe battery/g,'the battery'],[/can use\.?$/,'can use it.']];
+ out.reminders=out.reminders.map(r=>{for(const[a,b]of FIX)r=r.replace(a,b);return r.charAt(0).toUpperCase()+r.slice(1)});
+ out.stops.forEach(s=>{if(s.note&&!/[.!?]$/.test(s.note))s.note+='.'});
+ return out;
+}
+
+let tessP=null,workerP=null;
+function loadTess(){return tessP||(tessP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=()=>res(window.Tesseract);sc.onerror=()=>{tessP=null;rej(new Error('load'))};document.head.appendChild(sc)}))}
+function getWorker(){if(!workerP)workerP=loadTess().then(Tess=>Tess.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text')st('Reading the agenda… '+Math.round((m.progress||0)*100)+'%','busy');else if(/load|initializ/i.test(m.status||''))st('Getting the reader ready. The first time takes a moment…','busy')}})).then(async w=>{await w.setParameters({tessedit_pageseg_mode:'6'});return w}).catch(e=>{workerP=null;throw e});return workerP}
+function prep(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{try{
+ const k=Math.min(2.5,3000/Math.max(img.naturalWidth,img.naturalHeight));const W=Math.round(img.naturalWidth*k),H=Math.round(img.naturalHeight*k);
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(img,0,0,W,H);URL.revokeObjectURL(img.src);
+ const id=x.getImageData(0,0,W,H),p=id.data,g=new Uint8Array(W*H);
+ for(let i=0,j=0;i<g.length;i++,j+=4)g[i]=(p[j]*299+p[j+1]*587+p[j+2]*114)/1000;
+ const W1=W+1,I=new Uint32Array(W1*(H+1));
+ for(let y=0;y<H;y++){let row=0;for(let xx=0;xx<W;xx++){row+=g[y*W+xx];I[(y+1)*W1+xx+1]=I[y*W1+xx+1]+row}}
+ const r=Math.max(8,Math.round(Math.max(W,H)/110));
+ for(let y=0;y<H;y++){const y0=Math.max(0,y-r),y1=Math.min(H,y+r+1);for(let xx=0;xx<W;xx++){const x0=Math.max(0,xx-r),x1=Math.min(W,xx+r+1);const sum=I[y1*W1+x1]-I[y0*W1+x1]-I[y1*W1+x0]+I[y0*W1+x0];const mean=sum/((y1-y0)*(x1-x0));const v=g[y*W+xx];const ink=v<mean-15&&mean>100;const j=(y*W+xx)*4;p[j]=p[j+1]=p[j+2]=ink?0:255;p[j+3]=255}}
+ x.putImageData(id,0,0);res(c)}catch(e){rej(e)}};img.onerror=()=>rej(new Error('img'));img.src=URL.createObjectURL(file)})}
+async function readPhoto(file){
+ if(!file)return;
+ try{
+  st('Getting the photo ready…','busy');
+  const canvas=await prep(file);
+  const w=await getWorker();
+  st('Reading the agenda…','busy');
+  const r=await w.recognize(canvas);
+  const text=r.data.text||'';
+  const d=parseAgenda(text);
+  if(!d.stops.length){T=Object.assign({},T,{raw:text});render();st('I could not find any stops in that photo. Try again with the whole page flat, in good light, and filling the screen. You can see what the camera read below.','err');return}
+  d.raw=text;T=d;msgs={};editing=-1;save();render();
+  st(`Found ${d.stops.length} stop${d.stops.length>1?'s':''}. Check names and phone numbers against the sheet before texting.`);
+ }catch(err){
+  st(navigator.onLine===false?'The reader needs an internet connection the first time. Try again when you have signal.':'Something went wrong reading that photo. Try again, or use Edit on each stop.','err');
+ }
+}
+$('cam').onchange=e=>{readPhoto(e.target.files[0]);e.target.value=''};
+render();
+}
+</script>
+</body>
+</html>
