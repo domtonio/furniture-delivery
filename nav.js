@@ -19,12 +19,32 @@ function geocode(addr) {
     await new Promise(res => setTimeout(res, 1100));
     if (!r.ok) throw new Error('lookup');
     const j = await r.json();
-    const v = j.length ? [+j[0].lat, +j[0].lon] : null;
+    let v = j.length ? [+j[0].lat, +j[0].lon] : null;
+    if (!v) v = await fuzzy(addr);
     if (v) { GC[k] = v; store.set('fd.geo', GC); }
     return v;
   });
   gq = p.catch(() => {});
   return p;
+}
+
+/* Backup lookup for small spelling differences (e.g. "Stoney" vs "Stony"): Photon search, keep the
+   closest street name in the same city. Lands on the street, so it is flagged approximate. */
+function lev(a, b) { const m = a.length, n = b.length, d = Array.from({length: m + 1}, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return d[m][n]; }
+const norm = t => String(t || '').toLowerCase().replace(/\b(street|st|drive|dr|road|rd|avenue|ave|circle|cir|court|ct|lane|ln|boulevard|blvd|place|pl|way|parkway|pkwy|trail|trl)\b\.?/g, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+async function fuzzy(addr) {
+  const parts = addr.split(',').map(x => x.trim()); const street = parts[0].replace(/^\d+[a-z]?\s+/i, ''); const city = (parts[1] || '').toLowerCase();
+  if (!street) return null;
+  try {
+    const r = await fetch('https://photon.komoot.io/api/?limit=8&q=' + encodeURIComponent(addr)); if (!r.ok) return null;
+    const j = await r.json(); let best = null, bs = 0; const want = norm(street);
+    for (const f of j.features || []) { const p = f.properties || {}; const nm = norm(p.street || p.name);
+      if (!nm || (city && p.city && p.city.toLowerCase() !== city && !String(p.county || '').toLowerCase().includes(city))) continue;
+      const sc = 1 - lev(want, nm) / Math.max(want.length, nm.length); if (sc > bs) { bs = sc; best = f; } }
+    if (!best || bs < 0.8) return null;
+    return [best.geometry.coordinates[1], best.geometry.coordinates[0], 1];
+  } catch (e) { return null; }
 }
 
 /* ---------- routing ---------- */
@@ -96,7 +116,7 @@ async function overview(el, msgEl, stops) {
   const pts = [], missed = [];
   for (const s of stops) {
     if (!s.addr) continue;
-    try { const p = await geocode(s.addr); if (key !== ovKey) return; if (p) { pts.push(p); L.marker(p, {icon: pin(s.n)}).bindPopup(esc(s.name)).addTo(ov.layer); } else missed.push(s.n); }
+    try { let p = await geocode(s.addr); if (key !== ovKey) return; if (p) { p = [p[0], p[1]]; pts.push(p); L.marker(p, {icon: pin(s.n)}).bindPopup(esc(s.name)).addTo(ov.layer); } else missed.push(s.n); }
     catch (e) { missed.push(s.n); }
   }
   if (!pts.length) { msgEl.textContent = 'Could not find these addresses on the map.'; return; }
@@ -147,7 +167,7 @@ async function open(dest, opts = {}) {
   try { to = await geocode(dest.addr); } catch (e) {}
   if (N.dest !== dest) return;
   if (!to) { set('fdTx', 'Could not find this address on the map. Use “Open in Google Maps instead” below.'); set('fdAr', '!'); return; }
-  N.to = to; L.marker(to, {icon: pin(dest.n || '★', 'dest')}).addTo(N.layer); N.map.setView(to, 15);
+  N.to = [to[0], to[1]]; N.approx = !!to[2]; L.marker(N.to, {icon: pin(dest.n || '★', 'dest')}).addTo(N.layer); N.map.setView(N.to, 15);
   set('fdTx', 'Finding where you are…');
   let from = null;
   try { from = await here(); } catch (e) {
@@ -168,7 +188,7 @@ async function plan(from) {
   N.line = L.geoJSON(r.geometry, {style: {color: '#2f8fd6', weight: 6, opacity: .85}}).addTo(N.layer);
   if (!N.me) { N.me = L.marker(from, {icon: meIcon(), zIndexOffset: 1000}).addTo(N.map); } else N.me.setLatLng(from);
   if (N.watch == null) N.map.fitBounds(N.line.getBounds().pad(0.15));
-  set('fdSum', `${distShort(r.distance)} · ${mins(r.duration)}`);
+  set('fdSum', `${distShort(r.distance)} · ${mins(r.duration)}` + (N.approx ? ' · takes you to the street, watch for the house number' : ''));
   N.el.querySelector('#fdSteps').innerHTML = '<ol>' + N.steps.map((st, i) => `<li data-i="${i}"><span class="fd-sa">${arrow(st)}</span><span>${esc(words(st))}</span><span class="fd-sd">${st.distance > 0 ? distShort(st.distance) : ''}</span></li>`).join('') + '</ol>';
   showStep(1, st => hav(from, st.maneuver.location.slice().reverse()));
 }
